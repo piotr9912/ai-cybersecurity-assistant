@@ -1,0 +1,10 @@
+.venv*/
+.ruff_cache/
+__pycache__/
+*.pyc
+.env*
+*.json
+*.jsonl
+*.ndjson
+*.log
+!watchline/demo.jsonl

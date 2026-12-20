@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Watchline · Security operations</title>
+  <link rel="stylesheet" href="/web/style.css" />
+  <header>
+    <div class="wrap row">
+      <svg
+        width="35"
+        height="38"
+        viewBox="0 0 36 38"
+        fill="none"
+        stroke="#88efce"
+        stroke-width="2.7"
+      >
+        <path d="M18 2 32 8v9q0 12-14 19Q4 29 4 17V8z" />
+        <path d="M7 19h6l4-8 4 14 3-6h5" /></svg
+      ><strong>Watchline</strong><span>Security operations</span><i></i
+      ><a href="/demo" download="watchline.jsonl">Sample JSONL ↓</a
+      ><button id="demo">Load demo</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row heading">
+      <div>
+        <small id="source">LOCAL ANALYSIS</small>
+        <h1>Incident review</h1>
+      </div>
+      <i></i><button id="import">Import logs</button
+      ><input
+        id="file"
+        type="file"
+        accept=".jsonl,.ndjson,.txt"
+        hidden
+      /><button id="export" class="primary" disabled>Export report ↓</button>
+    </div>
+    <p role="alert" id="error"></p>
+    <div class="cards">
+      <section>
+        Events analyzed<b id="count">—</b><span id="duplicates"></span>
+      </section>
+      <section>
+        Accounts<b id="accounts">—</b><span>Distinct identifiers</span>
+      </section>
+      <section>
+        High priority<b id="high">—</b><span>Linked activity</span>
+      </section>
+      <section>
+        Awaiting review<b id="open">—</b><span id="reviewed"></span>
+      </section>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="row">
+          <h2>Case queue</h2>
+          <i></i
+          ><select id="filter" aria-label="Filter cases">
+            <option>All cases</option>
+            <option>Open</option>
+            <option>Escalate</option>
+            <option>Expected</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </div>
+        <div id="list"></div>
+      </section>
+      <section id="case">
+        <div class="row">
+          <small id="ref"></small><i></i><span id="level"></span>
+        </div>
+        <h2 id="title"></h2>
+        <p id="reason"></p>
+        <div id="check"></div>
+        <div class="row tabs">
+          <button id="events" class="active">Evidence</button
+          ><button id="write">Incident brief</button>
+        </div>
+        <div id="timeline"></div>
+        <div id="brief" hidden>
+          <button id="generate">Draft summary</button>
+          <p id="mode"></p>
+          <p id="summary"></p>
+          <p id="citations"></p>
+        </div>
+        <div class="row review">
+          <label for="status">Analyst decision</label><i></i
+          ><select id="status">
+            <option>Open</option>
+            <option>Escalate</option>
+            <option>Expected</option>
+          </select>
+        </div>
+        <textarea
+          id="notes"
+          placeholder="Add a review note…"
+          aria-label="Review notes"
+          maxlength="1200"
+        ></textarea>
+        <p class="muted">
+          Decisions stay in this tab until reload or import. Export a copy to
+          keep them.
+        </p>
+      </section>
+    </div>
+    <footer>
+      Training sandbox · Use fictional data only · No live system access or
+      automatic remediation.
+    </footer>
+  </main>
+  <script src="/web/app.js"></script>
+</html>

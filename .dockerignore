@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!watchline/
+!watchline/*.py
+!watchline/demo.jsonl
+!watchline/web/
+!watchline/web/*.html
+!watchline/web/*.css
+!watchline/web/*.js

@@ -1,0 +1,35 @@
+name: Watchline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.12'
+          - os: windows-latest
+            python: '3.14'
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t watchline:demo .
+      - run: |
+          docker run --rm -d --name watchline -p 127.0.0.1:8080:8080 watchline:demo
+          curl -fsS --retry 8 --retry-all-errors --retry-delay 2 http://127.0.0.1:8080/demo -o /tmp/events.jsonl
+          curl -fsS --data-binary @/tmp/events.jsonl -H 'Content-Type: application/x-ndjson' http://127.0.0.1:8080/analyze | python -c "import sys,json; r=json.load(sys.stdin); assert r['count']==30 and len(r['cases'])==5"
+      - if: failure()
+        run: docker logs watchline
